@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Idea Board</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Digital Idea Board</h1>
+            <p>Capture and organize your brightest ideas.</p>
+        </header>
+
+        <section class="form-section">
+            <form action="/submit" method="POST" class="idea-form">
+                <div class="form-group">
+                    <label for="title">Idea Title</label>
+                    <input type="text" id="title" name="title" required placeholder="What's your idea?">
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="4" required placeholder="Describe it in detail..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Post Idea</button>
+            </form>
+        </section>
+
+        <section class="ideas-section">
+            <div class="ideas-grid">
+                {% for idea in ideas %}
+                <div class="idea-card">
+                    <div class="card-header">
+                        <h2>{{ idea.title }}</h2>
+                        <span class="timestamp">{{ idea.timestamp.strftime('%Y-%m-%d %H:%M') if idea.timestamp else '' }}</span>
+                    </div>
+                    <div class="card-body">
+                        <p>{{ idea.description }}</p>
+                    </div>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <p>No ideas yet. Be the first to share one!</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+</body>
+</html>
